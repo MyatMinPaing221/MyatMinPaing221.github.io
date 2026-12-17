@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Myat Min — Data Analyst Portfolio</title>
+<meta name="description" content="Data Analyst portfolio — SQL, Power BI, Python. Banking, retail, sales and monitoring analytics projects.">
+<meta property="og:title" content="Myat Min — Data Analyst Portfolio">
+<meta property="og:description" content="SQL · Power BI · Python — end-to-end analytics projects.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b1220; --bg2:#111a2e; --card:#16213a; --line:#25324f;
+    --text:#e8edf7; --muted:#9aa8c3; --accent:#f4a340; --blue:#5b9bd5;
+  }
+  body.light{
+    --bg:#f5f7fb; --bg2:#eaeef6; --card:#ffffff; --line:#dbe2ee;
+    --text:#14203a; --muted:#5a6884; --accent:#e08a1e; --blue:#2f6fb3;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:72px}
+  body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;transition:background .3s,color .3s}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-weight:800;font-size:1.1rem}
+  .logo span{color:var(--accent)}
+  .links{display:flex;gap:22px;align-items:center}
+  .links a{color:var(--muted);font-size:.92rem;font-weight:500}
+  .links a:hover,.links a.active{color:var(--accent)}
+  #themeBtn{background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:20px;padding:6px 12px;cursor:pointer;font-size:.85rem}
+  #menuBtn{display:none;background:none;border:none;color:var(--text);font-size:1.5rem;cursor:pointer}
+
+  /* HERO */
+  #about{padding:90px 0 70px}
+  .tag{display:inline-block;background:color-mix(in srgb,var(--accent) 15%,transparent);color:var(--accent);padding:4px 12px;border-radius:20px;font-size:.8rem;font-weight:600;margin-bottom:18px}
+  h1{font-size:clamp(2.2rem,5vw,3.4rem);line-height:1.15;font-weight:800;margin-bottom:16px}
+  h1 span{color:var(--accent)}
+  .lead{color:var(--muted);font-size:1.1rem;max-width:640px;margin-bottom:28px}
+  .btns{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{padding:11px 22px;border-radius:8px;font-weight:600;font-size:.95rem;border:1px solid var(--line)}
+  .btn.primary{background:var(--accent);color:#14203a;border-color:var(--accent)}
+  .btn:hover{transform:translateY(-2px);transition:.2s}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:50px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+  .stat b{display:block;font-size:1.6rem;color:var(--accent)}
+  .stat small{color:var(--muted);font-size:.82rem}
+
+  section{padding:70px 0}
+  section.alt{background:var(--bg2)}
+  h2{font-size:1.8rem;margin-bottom:8px}
+  .sub{color:var(--muted);margin-bottom:36px}
+
+  /* SKILLS */
+  .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+  .skill{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+  .skill h3{font-size:1rem;margin-bottom:10px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{font-size:.78rem;padding:3px 10px;border-radius:14px;background:var(--bg2);border:1px solid var(--line);color:var(--muted)}
+
+  /* PROJECT TABS */
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+  .tabs a{padding:8px 16px;border-radius:20px;background:var(--card);border:1px solid var(--line);font-size:.88rem;color:var(--muted);font-weight:500}
+  .tabs a.active{background:var(--accent);color:#14203a;border-color:var(--accent)}
+  .project{display:none;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .project.show{display:block;animation:fade .35s}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
+  .p-body{padding:28px}
+  .p-body h3{font-size:1.4rem;margin-bottom:6px}
+  .p-body .q{color:var(--muted);margin-bottom:18px}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:20px}
+  .kpi{background:var(--bg2);border-radius:10px;padding:12px}
+  .kpi b{display:block;font-size:1.2rem;color:var(--accent)}
+  .kpi small{color:var(--muted);font-size:.78rem}
+  .p-body h4{font-size:.95rem;margin:18px 0 8px;color:var(--blue)}
+  .p-body ul{padding-left:20px;color:var(--text)}
+  .p-body li{margin-bottom:6px;font-size:.95rem}
+  .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;padding:0 28px 28px}
+  .gallery img{width:100%;border-radius:8px;border:1px solid var(--line);cursor:zoom-in;aspect-ratio:16/9;object-fit:cover;background:var(--bg2)}
+  .gallery img:hover{border-color:var(--accent)}
+  .p-links{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+
+  /* EXPERIENCE */
+  .job{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:22px;margin-bottom:14px}
+  .job h3{font-size:1.1rem}
+  .job .meta{color:var(--muted);font-size:.88rem;margin-bottom:10px}
+
+  /* CONTACT */
+  #contact{text-align:center}
+  .contact-links{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:24px}
+  footer{text-align:center;color:var(--muted);font-size:.82rem;padding:30px 0;border-top:1px solid var(--line)}
+
+  /* LIGHTBOX */
+  #lightbox{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;z-index:100;padding:20px;cursor:zoom-out}
+  #lightbox.open{display:flex}
+  #lightbox img{max-width:100%;max-height:90vh;border-radius:8px}
+
+  @media (max-width:760px){
+    .links{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;background:var(--bg);padding:20px;border-bottom:1px solid var(--line)}
+    .links.open{display:flex}
+    #menuBtn{display:block}
+    .stats{grid-template-columns:repeat(2,1fr)}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#about" class="logo">Myat Min<span>.</span></a>
+    <div class="links" id="links">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+      <button id="themeBtn">☀️ Light</button>
+    </div>
+    <button id="menuBtn" aria-label="Menu">☰</button>
+  </div>
+</nav>
+
+<!-- ============ ABOUT ============ -->
+<header id="about">
+  <div class="wrap">
+    <span class="tag">📍 Dubai, UAE · Open to Data / BI Analyst roles</span>
+    <h1>Hi, I'm Myat Min Paing.<br>I turn raw data into <span>decisions</span>.</h1>
+    <p class="lead">Data Analyst working with SQL, Power BI and Python. I build end-to-end projects — from data cleaning and star-schema modelling to dashboards that answer one business question per page.</p>
+    <div class="btns">
+      <a href="#projects" class="btn primary">View Projects</a>
+      <a href="https://github.com/MyatMinPaing221" target="_blank" class="btn">GitHub ↗</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>4</b><small>End-to-end projects</small></div>
+      <div class="stat"><b>1M+</b><small>Rows analysed (banking transactions)</small></div>
+      <div class="stat"><b>3</b><small>Core tools: SQL · Power BI · Python</small></div>
+      <div class="stat"><b>SQL ✓ PBI</b><small>Results cross-validated</small></div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ SKILLS ============ -->
+<section id="skills" class="alt">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <p class="sub">Tools I use day to day.</p>
+    <div class="skills">
+      <div class="skill"><h3>🗄️ SQL</h3><div class="chips"><span class="chip">PostgreSQL</span><span class="chip">SQLite</span><span class="chip">CTEs</span><span class="chip">Window functions</span><span class="chip">Star schema</span><span class="chip">Data quality checks</span></div></div>
+      <div class="skill"><h3>📊 Power BI</h3><div class="chips"><span class="chip">DAX</span><span class="chip">Power Query (M)</span><span class="chip">Data modelling</span><span class="chip">Time intelligence</span><span class="chip">Dashboard design</span></div></div>
+      <div class="skill"><h3>🐍 Python</h3><div class="chips"><span class="chip">pandas</span><span class="chip">EDA</span><span class="chip">Data cleaning</span><span class="chip">Jupyter</span></div></div>
+      <div class="skill"><h3>🔎 Other</h3><div class="chips"><span class="chip">Excel</span><span class="chip">Tableau</span><span class="chip">Kibana / Elasticsearch</span><span class="chip">Git & GitHub</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROJECTS ============ -->
+<section id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+    <p class="sub">Click a tab — each project has its own link (e.g. <code>#project_banking</code>).</p>
+    <div class="tabs" id="tabs">
+      <a href="#project_banking" data-p="banking">🏦 Banking Analytics</a>
+      <a href="#project_nvidia" data-p="nvidia">🖥️ NVIDIA GPU Sales</a>
+      <a href="#project_retail" data-p="retail">🛒 RetailPulse</a>
+      <a href="#project_monitoring" data-p="monitoring">🎮 API Monitoring</a>
+    </div>
+
+    <!-- Banking -->
+    <article class="project" id="p-banking">
+      <div class="p-body">
+        <h3>Banking Analytics — Czech Retail Bank (1993–1998)</h3>
+        <p class="q">Real, anonymised PKDD'99 "Berka" dataset. Cleaning in SQL &amp; pandas, analysis in PostgreSQL, 4-page Power BI dashboard.</p>
+        <div class="kpis">
+          <div class="kpi"><b>1,056,320</b><small>Transactions</small></div>
+          <div class="kpi"><b>4,500</b><small>Accounts</small></div>
+          <div class="kpi"><b>682</b><small>Loans analysed</small></div>
+          <div class="kpi"><b>11.1%</b><small>Loans at risk</small></div>
+        </div>
+        <h4>Key findings</h4>
+        <ul>
+          <li>Loan risk is driven by <b>how customers handle money</b>, not who they are — 27 of 27 loans whose account went negative before approval turned bad.</li>
+          <li>Loans with a payment above 60% of monthly income had <b>35.0%</b> risk vs 8.4% under 20%.</li>
+          <li>The savings rate fell from <b>6.6% (1994) to 2.8% (1998)</b>; cash still makes up 76% of money moved.</li>
+          <li>Only <b>2.3%</b> of 65+ account owners hold a card vs 19.8% bank-wide.</li>
+        </ul>
+        <h4>What I did</h4>
+        <ul>
+          <li>Decoded Czech codes, birth numbers (gender + birth date) and YYMMDD dates; fixed 16,666 misclassified withdrawals.</li>
+          <li>Built pre-loan behaviour features using only data before each loan — <b>no data leakage</b>.</li>
+        </ul>
+        <div class="p-links">
+          <a class="btn primary" target="_blank" href="https://github.com/MyatMinPaing221/data-analysis-project/tree/main/banking-analytics">View on GitHub ↗</a>
+          <a class="btn" target="_blank" href="https://github.com/MyatMinPaing221/data-analysis-project/blob/main/banking-analytics/SQL/README.md">SQL write-up ↗</a>
+        </div>
+      </div>
+      <div class="gallery">
+        <img loading="lazy" alt="Banking overview" src="https://raw.githubusercontent.com/MyatMinPaing221/data-analysis-project/main/banking-analytics/POWER%20BI/overview.png">
+        <img loading="lazy" alt="Banking customers" src="https://raw.githubusercontent.com/MyatMinPaing221/data-analysis-project/main/banking-analytics/POWER%20BI/customers.png">
+        <img loading="lazy" alt="Banking transactions" src="https://raw.githubusercontent.com/MyatMinPaing221/data-analysis-project/main/banking-analytics/POWER%20BI/transactions.png">
+        <img loading="lazy" alt="Banking loans and risk" src="https://raw.githubusercontent.com/MyatMinPaing221/data-analysis-project/main/banking-analytics/POWER%20BI/loans_risk.png">
+      </div>
+    </article>
+
+    <!-- NVIDIA -->
+    <article class="project" id="p-nvidia">
+      <div class="p-body">
+        <h3>NVIDIA GPU Sales Analytics Dashboard</h3>
+        <p class="q">Sales-manager decision-support dashboard for consumer (RTX) and data-centre GPUs. Python EDA → SQLite star schema → 4-page Power BI report.</p>
+        <div class="kpis">
+          <div class="kpi"><b>7,000</b><small>Transactions (synthetic)</small></div>
+          <div class="kpi"><b>Jan 2024 – Jun 2026</b><small>Period</small></div>
+          <div class="kpi"><b>7</b><small>Business questions</small></div>
+          <div class="kpi"><b>4</b><small>Dashboard pages</small></div>
+        </div>
+        <h4>Key insight</h4>
+        <ul>
+          <li>Two segments run side by side: a <b>high-volume</b> segment (North America, retail channel, RTX) and a <b>high-value</b> segment (Asia-Pacific ex-China, direct enterprise, B200 / H200 / H100 SXM).</li>
+          <li>The pattern was cross-checked on the Regional, Channel and Product pages.</li>
+          <li>Recommendation: price/promotion strategy for volume, relationship &amp; service-contract strategy for value.</li>
+        </ul>
+        <h4>Model</h4>
+        <ul><li><code>Fact_Sales</code> + <code>Dim_GPU</code>, <code>Dim_Date</code>, <code>Dim_Region</code>, <code>Dim_Channel</code></li></ul>
+        <div class="p-links">
+          <a class="btn primary" target="_blank" href="https://github.com/MyatMinPaing221/data-analysis-project/tree/main/nvidia-gpu-sales-analysis">View on GitHub ↗</a>
+        </div>
+      </div>
+      <div class="gallery">
+        <img loading="lazy" alt="NVIDIA overview" src="https://raw.githubusercontent.com/MyatMinPaing221/data-analysis-project/main/nvidia-gpu-sales-analysis/Dashboard%20Screenshots/Overview%20Page.png">
+        <img loading="lazy" alt="NVIDIA regional" src="https://raw.githubusercontent.com/MyatMinPaing221/data-analysis-project/main/nvidia-gpu-sales-analysis/Dashboard%20Screenshots/Regional%20Performance.png">
+        <img loading="lazy" alt="NVIDIA channels" src="https://raw.githubusercontent.com/MyatMinPaing221/data-analysis-project/main/nvidia-gpu-sales-analysis/Dashboard%20Screenshots/Sale%20Channels%20Breakdown.png">
+        <img loading="lazy" alt="NVIDIA products" src="https://raw.githubusercontent.com/MyatMinPaing221/data-analysis-project/main/nvidia-gpu-sales-analysis/Dashboard%20Screenshots/Product%20Breakdown.png">
+      </div>
+    </article>
+
+    <!-- Retail -->
+    <article class="project" id="p-retail">
+      <div class="p-body">
+        <h3>RetailPulse — Multi-Category Retail Sales</h3>
+        <p class="q">5-page Power BI dashboard for a retail operations team: 8 categories, 5 regions, 3 channels.</p>
+        <div class="kpis">
+          <div class="kpi"><b>120,000</b><small>Transactions</small></div>
+          <div class="kpi"><b>2024–2025</b><small>Period</small></div>
+          <div class="kpi"><b>+37%</b><small>Beauty vs Clothing sales</small></div>
+          <div class="kpi"><b>−31%</b><small>AOV at 30% vs 0% discount</small></div>
+        </div>
+        <h4>Key findings</h4>
+        <ul>
+          <li><b>Category</b> is the main driver — segments and channels differ by under 2% in AOV.</li>
+          <li>Deeper discounts come with a clear drop in average order value.</li>
+          <li>Year-over-year sales were flat (−1%).</li>
+        </ul>
+        <h4>Technical</h4>
+        <ul><li>Star schema, <code>Dim_Date</code> built with <code>CALENDAR()</code>, YoY with <code>SAMEPERIODLASTYEAR</code>, synced cross-page slicer.</li></ul>
+        <div class="p-links">
+          <a class="btn primary" target="_blank" href="https://github.com/MyatMinPaing221/data-analysis-project/tree/main/RetailPluse">View on GitHub ↗</a>
+        </div>
+      </div>
+      <div class="gallery">
+        <img loading="lazy" alt="Retail executive summary" src="https://raw.githubusercontent.com/MyatMinPaing221/data-analysis-project/main/RetailPluse/Dashboards/executive_summary.png">
+        <img loading="lazy" alt="Retail discount impact" src="https://raw.githubusercontent.com/MyatMinPaing221/data-analysis-project/main/RetailPluse/Dashboards/discount_impact.png">
+        <img loading="lazy" alt="Retail category breakdown" src="https://raw.githubusercontent.com/MyatMinPaing221/data-analysis-project/main/RetailPluse/Dashboards/scategory_breakdown.png">
+        <img loading="lazy" alt="Retail time trend" src="https://raw.githubusercontent.com/MyatMinPaing221/data-analysis-project/main/RetailPluse/Dashboards/time_trend.png">
+      </div>
+    </article>
+
+    <!-- Monitoring -->
+    <article class="project" id="p-monitoring">
+      <div class="p-body">
+        <h3>Game Launch &amp; API Monitoring Analytics</h3>
+        <p class="q">API reliability, error rates and latency across games and endpoints — PostgreSQL + Power BI.</p>
+        <div class="kpis">
+          <div class="kpi"><b>1,200</b><small>Monitoring events (synthetic)</small></div>
+          <div class="kpi"><b>5 × 5</b><small>Games × endpoints</small></div>
+          <div class="kpi"><b>7</b><small>SQL analysis scripts</small></div>
+          <div class="kpi"><b>PASS</b><small>SQL vs Power BI check</small></div>
+        </div>
+        <h4>Highlights</h4>
+        <ul>
+          <li>Space Frontier had the highest error rate (2.51%); Dragon Valley the lowest (2.20%) and the fastest latency.</li>
+          <li>CTE + window-function ranking, hourly analysis and high-risk event detection.</li>
+          <li>Every dashboard KPI was cross-checked against SQL results.</li>
+        </ul>
+        <div class="p-links">
+          <a class="btn primary" target="_blank" href="https://github.com/MyatMinPaing221/data-analysis-project/tree/main/game-monitoring-analytics">View on GitHub ↗</a>
+        </div>
+      </div>
+      <div class="gallery">
+        <img loading="lazy" alt="API monitoring" src="https://raw.githubusercontent.com/MyatMinPaing221/data-analysis-project/main/game-monitoring-analytics/screenshots/GAME%20LAUNCH%20%26%20API%20MONITORING.png">
+        <img loading="lazy" alt="Game performance" src="https://raw.githubusercontent.com/MyatMinPaing221/data-analysis-project/main/game-monitoring-analytics/screenshots/GAME%20PERFORMANCE%20ANALYSIS.png">
+        <img loading="lazy" alt="Endpoint performance" src="https://raw.githubusercontent.com/MyatMinPaing221/data-analysis-project/main/game-monitoring-analytics/screenshots/ENDPOINT%20PERFORMANCE%20ANALYSIS.png">
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ EXPERIENCE ============ -->
+<section id="experience" class="alt">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <p class="sub">Where I've applied these skills.</p>
+    <div class="job">
+      <h3>Data Analyst — Splash Software (iMoon)</h3>
+      <div class="meta">B2B iGaming platform · 2025 – 2026</div>
+      <ul style="padding-left:20px">
+        <li>Real-time dashboard monitoring of game and operator performance (GGR, DAU, RTP).</li>
+        <li>Analysis of payment and transaction data — deposits, withdrawals, revenue.</li>
+        <li>Investigated provider API and game-launch errors in Kibana / Elasticsearch logs.</li>
+      </ul>
+    </div>
+    <!-- EDIT: add more jobs by copying the <div class="job"> block above -->
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact">
+  <div class="wrap">
+    <h2>Let's work together</h2>
+    <p class="sub" style="margin:0 auto">Open to Data Analyst, BI Analyst and Reporting roles in the UAE or remote.</p>
+    <div class="contact-links">
+      <a class="btn" target="_blank" href="https://github.com/MyatMinPaing221">GitHub ↗</a>
+      <!-- EDIT: remove the <!-- and --> around the next two lines and put your own details -->
+      <!-- <a class="btn primary" href="mailto:myatminpaing.kst@gmail.com">✉️ Email me</a> -->
+      <!-- <a class="btn" target="_blank" href="www.linkedin.com/in/myat-min-paing-4b2264304">LinkedIn ↗</a> -->
+    </div>
+  </div>
+</section>
+
+<footer>© <span id="yr"></span> Myat Min · Built with HTML/CSS/JS · Hosted on GitHub Pages</footer>
+
+<div id="lightbox"><img alt="Enlarged screenshot"></div>
+
+<script>
+  // ---- Project tabs driven by the URL hash (#project_xxx) ----
+  const projects = ['banking','nvidia','retail','monitoring'];
+  function showProject(name){
+    if(!projects.includes(name)) name = 'banking';
+    document.querySelectorAll('.project').forEach(p => p.classList.toggle('show', p.id === 'p-' + name));
+    document.querySelectorAll('#tabs a').forEach(a => a.classList.toggle('active', a.dataset.p === name));
+  }
+  function route(){
+    const h = location.hash.replace('#','');
+    if(h.startsWith('project_')){
+      showProject(h.replace('project_',''));
+      document.getElementById('projects').scrollIntoView();
+    }
+  }
+  window.addEventListener('hashchange', route);
+  showProject('banking');
+  route();
+
+  // ---- Light / dark toggle ----
+  const btn = document.getElementById('themeBtn');
+  function setTheme(light){
+    document.body.classList.toggle('light', light);
+    btn.textContent = light ? '🌙 Dark' : '☀️ Light';
+    try{ localStorage.setItem('theme', light ? 'light' : 'dark'); }catch(e){}
+  }
+  try{ setTheme(localStorage.getItem('theme') === 'light'); }catch(e){}
+  btn.onclick = () => setTheme(!document.body.classList.contains('light'));
+
+  // ---- Mobile menu ----
+  const links = document.getElementById('links');
+  document.getElementById('menuBtn').onclick = () => links.classList.toggle('open');
+  links.querySelectorAll('a').forEach(a => a.onclick = () => links.classList.remove('open'));
+
+  // ---- Highlight current section in nav ----
+  const navLinks = [...links.querySelectorAll('a')];
+  const obs = new IntersectionObserver(es => es.forEach(e => {
+    if(e.isIntersecting) navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+  }), {rootMargin:'-40% 0px -55% 0px'});
+  document.querySelectorAll('header[id],section[id]').forEach(s => obs.observe(s));
+
+  // ---- Screenshot lightbox ----
+  const lb = document.getElementById('lightbox');
+  document.querySelectorAll('.gallery img').forEach(img => img.onclick = () => {
+    lb.querySelector('img').src = img.src; lb.classList.add('open');
+  });
+  lb.onclick = () => lb.classList.remove('open');
+  document.addEventListener('keydown', e => { if(e.key === 'Escape') lb.classList.remove('open'); });
+
+  document.getElementById('yr').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
