@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Myat Min — Data Analyst Portfolio</title>
+<title>Myat Min Paing — Data Analyst Portfolio</title>
 <meta name="description" content="Data Analyst portfolio — SQL, Power BI, Python. Banking, retail, sales and monitoring analytics projects.">
-<meta property="og:title" content="Myat Min — Data Analyst Portfolio">
+<meta property="og:title" content="Myat Min Paing — Data Analyst Portfolio">
 <meta property="og:description" content="SQL · Power BI · Python — end-to-end analytics projects.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -89,6 +89,19 @@
   .job h3{font-size:1.1rem}
   .job .meta{color:var(--muted);font-size:.88rem;margin-bottom:10px}
 
+  .job .meta b{color:var(--text)}
+  .job ul{padding-left:20px}
+  .job li{margin-bottom:6px;font-size:.95rem}
+  .hero{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center}
+  .photo{width:200px;height:250px;object-fit:cover;border-radius:16px;border:3px solid var(--accent);box-shadow:0 10px 30px rgba(0,0,0,.25)}
+  .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}
+  .card h3{font-size:1.05rem;margin-bottom:12px}
+  .card ul{list-style:none}
+  .card li{padding:7px 0;border-bottom:1px solid var(--line);font-size:.93rem}
+  .card li:last-child{border-bottom:none}
+  .card li small{display:block;color:var(--muted);font-size:.8rem}
+
   /* CONTACT */
   #contact{text-align:center}
   .contact-links{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:24px}
@@ -104,6 +117,8 @@
     .links.open{display:flex}
     #menuBtn{display:block}
     .stats{grid-template-columns:repeat(2,1fr)}
+    .hero{grid-template-columns:1fr}
+    .photo{width:150px;height:188px;order:-1}
   }
 </style>
 </head>
@@ -111,12 +126,13 @@
 
 <nav>
   <div class="wrap">
-    <a href="#about" class="logo">Myat Min<span>.</span></a>
+    <a href="#about" class="logo">Myat Min Paing<span>.</span></a>
     <div class="links" id="links">
       <a href="#about">About</a>
       <a href="#skills">Skills</a>
       <a href="#projects">Projects</a>
       <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
       <a href="#contact">Contact</a>
       <button id="themeBtn">☀️ Light</button>
     </div>
@@ -127,12 +143,17 @@
 <!-- ============ ABOUT ============ -->
 <header id="about">
   <div class="wrap">
+    <div class="hero"><div>
     <span class="tag">📍 Dubai, UAE · Open to Data / BI Analyst roles</span>
     <h1>Hi, I'm Myat Min Paing.<br>I turn raw data into <span>decisions</span>.</h1>
     <p class="lead">Data Analyst working with SQL, Power BI and Python. I build end-to-end projects — from data cleaning and star-schema modelling to dashboards that answer one business question per page.</p>
     <div class="btns">
       <a href="#projects" class="btn primary">View Projects</a>
       <a href="https://github.com/MyatMinPaing221" target="_blank" class="btn">GitHub ↗</a>
+      <a href="https://www.linkedin.com/in/myat-min-paing-4b2264304" target="_blank" class="btn">LinkedIn ↗</a>
+    </div>
+    </div>
+    <img class="photo" src="photo.jpg" alt="Myat Min Paing" onerror="this.remove()">
     </div>
     <div class="stats">
       <div class="stat"><b>4</b><small>End-to-end projects</small></div>
@@ -153,6 +174,8 @@
       <div class="skill"><h3>📊 Power BI</h3><div class="chips"><span class="chip">DAX</span><span class="chip">Power Query (M)</span><span class="chip">Data modelling</span><span class="chip">Time intelligence</span><span class="chip">Dashboard design</span></div></div>
       <div class="skill"><h3>🐍 Python</h3><div class="chips"><span class="chip">pandas</span><span class="chip">EDA</span><span class="chip">Data cleaning</span><span class="chip">Jupyter</span></div></div>
       <div class="skill"><h3>🔎 Other</h3><div class="chips"><span class="chip">Excel</span><span class="chip">Tableau</span><span class="chip">Kibana / Elasticsearch</span><span class="chip">Git & GitHub</span></div></div>
+      <div class="skill"><h3>📈 Analytics &amp; Statistics</h3><div class="chips"><span class="chip">Data Cleaning</span><span class="chip">ETL</span><span class="chip">KPI Reporting</span><span class="chip">Trend Analysis</span><span class="chip">Root-Cause Analysis</span><span class="chip">Descriptive Statistics</span><span class="chip">Hypothesis Testing</span><span class="chip">A/B testing</span></div></div>
+      <div class="skill"><h3>💳 Financial &amp; Risk</h3><div class="chips"><span class="chip">Transaction/Payment Data Analysis</span><span class="chip">Revenue &amp; Growth Analysis</span><span class="chip">Fraud &amp; Risk Monitoring</span><span class="chip">Compliance Reporting</span></div></div>
     </div>
   </div>
 </section>
@@ -303,15 +326,54 @@
     <h2>Experience</h2>
     <p class="sub">Where I've applied these skills.</p>
     <div class="job">
-      <h3>Data Analyst — Splash Software (iMoon)</h3>
-      <div class="meta">B2B iGaming platform · 2025 – 2026</div>
-      <ul style="padding-left:20px">
-        <li>Real-time dashboard monitoring of game and operator performance (GGR, DAU, RTP).</li>
-        <li>Analysis of payment and transaction data — deposits, withdrawals, revenue.</li>
-        <li>Investigated provider API and game-launch errors in Kibana / Elasticsearch logs.</li>
+      <h3>Data Analyst — Splash Software L.L.C (iMoon)</h3>
+      <div class="meta"><b>Feb 2025 – Dec 2026</b> · Dubai, UAE · B2B iGaming platform</div>
+      <ul>
+        <li>Analyzed deposit, withdrawal and revenue data alongside partner KPIs and customer usage patterns, delivering insights to business, product and finance teams.</li>
+        <li>Built and maintained monthly, quarterly and yearly financial performance reports, including WoW and MoM revenue and growth, in Kibana/Elasticsearch and Power BI to support strategic planning.</li>
+        <li>Monitored payment and transaction flows in real time, detecting deposit and withdrawal anomalies early and keeping data accurate.</li>
+        <li>Flagged high-risk transaction patterns across users and partners, supporting the Risk team's fraud-prevention and compliance work.</li>
+        <li>Investigated discrepancies in payment pipelines and delivered root-cause analysis to Development and Customer Success, speeding up resolution.</li>
+        <li>Standardized validation checks, documentation and reporting for financial and operational data, and recommended fixes for recurring reporting issues.</li>
       </ul>
     </div>
-    <!-- EDIT: add more jobs by copying the <div class="job"> block above -->
+    <div class="job">
+      <h3>Data Analyst — GGI Life Insurance Myanmar</h3>
+      <div class="meta"><b>Feb 2022 – Mar 2023</b> · Myanmar · Insurance</div>
+      <ul>
+        <li>Collected and cleansed data from internal and external sources to ensure accuracy and reliability for reporting and analysis</li>
+        <li>Analyzed customer behavior, policyholder activity, and claims trends to support business insights for underwriting and retention teams</li>
+        <li>Ran and applied statistical and predictive models developed by senior analysts to forecast policy lapses, claim frequency, and customer lifetime value</li>
+        <li>Built interactive dashboards and reports using Power BI, Tableau, and Excel to support day-to-day decision-making</li>
+        <li>Collaborated with actuarial, marketing, and underwriting teams to support product, pricing, and marketing initiatives</li>
+        <li>Helped ensure data integrity and compliance with industry regulations across analyses and reporting</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EDUCATION ============ -->
+<section id="education">
+  <div class="wrap">
+    <h2>Education &amp; Certificates</h2>
+    <p class="sub">Degrees, certificates and languages.</p>
+    <div class="grid3">
+      <div class="card"><h3>🎓 Education</h3><ul>
+        <li>Bachelor of Engineering (IT)<small>Thanlyin Technological University · 2016-2018</small></li>
+        <li>Bachelor of Technology (IT)<small>Thanlyin Technological University · 2012-2016</small></li>
+      </ul></div>
+      <div class="card"><h3>📜 Certificates</h3><ul>
+        <li>Google Data Analytics Professional</li>
+        <li>Google AI Essentials</li>
+        <li>Python for Data Science, AI &amp; Development</li>
+        <li>Power BI Desktop Specialist (2024)</li>
+        <li>Microsoft Excel Advanced (2023)</li>
+      </ul></div>
+      <div class="card"><h3>🌐 Languages</h3><ul>
+        <li>English (Fluent)</li>
+        <li>Myanmar (Native)</li>
+      </ul></div>
+    </div>
   </div>
 </section>
 
@@ -321,15 +383,14 @@
     <h2>Let's work together</h2>
     <p class="sub" style="margin:0 auto">Open to Data Analyst, BI Analyst and Reporting roles in the UAE or remote.</p>
     <div class="contact-links">
+      <a class="btn primary" href="mailto:myatminpaing.kst@gmail.com">✉️ myatminpaing.kst@gmail.com</a>
+      <a class="btn" target="_blank" href="https://www.linkedin.com/in/myat-min-paing-4b2264304">LinkedIn ↗</a>
       <a class="btn" target="_blank" href="https://github.com/MyatMinPaing221">GitHub ↗</a>
-      <!-- EDIT: remove the <!-- and --> around the next two lines and put your own details -->
-      <!-- <a class="btn primary" href="mailto:myatminpaing.kst@gmail.com">✉️ Email me</a> -->
-      <!-- <a class="btn" target="_blank" href="www.linkedin.com/in/myat-min-paing-4b2264304">LinkedIn ↗</a> -->
     </div>
   </div>
 </section>
 
-<footer>© <span id="yr"></span> Myat Min · Built with HTML/CSS/JS · Hosted on GitHub Pages</footer>
+<footer>© <span id="yr"></span> Myat Min Paing · Built with HTML/CSS/JS · Hosted on GitHub Pages</footer>
 
 <div id="lightbox"><img alt="Enlarged screenshot"></div>
 
